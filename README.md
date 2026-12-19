@@ -14,7 +14,7 @@ This project examines manufacturing line productivity to compare production time
 - [Executive_Report_Production_Line_Efficiency_Analysis](/Executive_Report_Production_Line_Efficiency_Analysis.pdf)
 - [Methodology_Production_Line_Efficiency_Analysis](/Methodology_Production_Line_Efficiency_Analysis.pdf)
 - [Power_BI_Dashboard](/dashboard_production_line_efficiency_analysis.pbix)
-- [KPI_Validation_Script](/remote_work_intelligence_analysis.ipynb)
+- [KPI_Validation_Workbook](/Cleaned_Dataset_Production_Line_Analaysis.xlxs)
 - [Dashboard_Images](/dashboard_production_line_efficiency_analysis_screenshots.pdf)
 
 ## Business Objectives
