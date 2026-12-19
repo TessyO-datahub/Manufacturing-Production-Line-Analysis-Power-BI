@@ -7,7 +7,7 @@
 
 This project examines manufacturing line productivity to compare production time with established standards, identify major downtime sources, and explore differences in operator and product performance. An interactive four-page Power BI report supports both high-level monitoring and detailed investigation of individual production batches.
 
-![dashboard_screenshot](dashboard_screenshot.png)  
+![Dashboard_Overview](dashboard_overview.png)  
 
 ## Project Files
 
