@@ -13,7 +13,7 @@ This project examines manufacturing line productivity to compare production time
 
 - [Executive_Report_Production_Line_Efficiency_Analysis](/Executive_Report_Production_Line_Efficiency_Analysis.pdf)
 - [Methodology_Production_Line_Efficiency_Analysis](/Methodology_Production_Line_Efficiency_Analysis.pdf)
-- [Power_BI_Dashboard](/dashboard_production_line_efficiency_analysis.pbiz)
+- [Power_BI_Dashboard](/dashboard_production_line_efficiency_analysis.pbix)
 - [KPI_Validation_Script](/remote_work_intelligence_analysis.ipynb)
 - [Dashboard_Images](/dashboard_production_line_efficiency_analysis_screenshots.pdf)
 
@@ -21,21 +21,11 @@ This project examines manufacturing line productivity to compare production time
 
 - Measure overall manufacturing time efficiency.
 - Compare actual and standard production durations.
-- Quantify production time overruns and recorded downtime.
-- Identify downtime factors accounting for the greatest lost time.
-- Explore operator-level workload, efficiency, and operator-error downtime.
-- Compare product-level performance and investigate high-overrun batches.
+- Quantify excess production time and recorded downtime.
+- Identify downtime factors accounting for the greatest production delays.
+- Explore operator-level workload, efficiency, and operator-error-related downtime.
+- Compare product-level performance and investigate batches with long production times.
 
-## Dataset
-
-The source Excel workbook contains four related tables:
-
-| Table | Grain / purpose | Records after preparation |
-|---|---|---:|
-| Line Productivity | One record per production batch | 38 |
-| Line Downtime | One recorded batch–downtime-factor combination per row after unpivoting | 61 |
-| Products | One row per product with flavor, volume, and minimum batch time | 6 |
-| Downtime Factors | One row per downtime factor, including description and operator-error classification | 12 |
 
 ## Data Preparation and Transformation
 
@@ -43,17 +33,17 @@ Prepared the data in Power Query by:
 
 1. Promoting the correct header row in the downtime sheet and checking column types, empty fields, and duplicates.
 2. Standardizing batch identifiers as text to support table relationships.
-3. Unpivoting the 12 downtime factor columns to **Batch**, **Factor**, and **Downtime Minutes**; blank factor values were omitted in the resulting long-format table.
+3. Unpivoting the 12 downtime factor columns to Batch, Factor, and Downtime Minutes; blank factor values (batches 422116, 422132, and 422136) were omitted in the resulting long-format table.
 4. Standardizing product volume into millilitres, including converting 2 L to 2,000 mL.
 5. Calculating actual batch duration in minutes, including batches that cross midnight.
 6. Merging each product's minimum batch time into the production records.
-7. Calculating excess production time as actual production duration minus minimum batch time.
+7. Calculating excess production time as actual production duration minus minimum production time.
 
-A cross-midnight duration check for batch **422148** returned **130 minutes**. No negative excess production times were observed; the maximum batch overrun was **107 minutes**.
+No negative excess production times were observed.
 
 ## Data Modelling
 
-The report uses a **star-schema-inspired dimensional model** rather than a strict star schema. Two fact-like tables hold the production and downtime observations; the product and downtime-factor tables supply descriptive attributes.
+The report uses a star-schema-inspired dimensional model rather than a strict star schema. Two fact-like tables hold the production and downtime observations; the product and downtime-factor tables supply descriptive attributes.
 
 Relationships:
 
